@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA NLE STUDIO | استوديو المونتاج الذكي بالذكاء الاصطناعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Readex+Pro:wght@500;700&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07070B;
+      --bg-panel: rgba(16, 17, 26, 0.78);
+      --bg-card: rgba(24, 26, 39, 0.72);
+      --bg-input: rgba(9, 10, 16, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.18);
+      --gold: #F5B041;
+      --gold-glow: rgba(245, 176, 65, 0.35);
+      --neon: #00E5FF;
+      --rose: #FF2E63;
+      --emerald: #10B981;
+      --text: #F8FAFC;
+      --muted: #8E9BAE;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-void);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(650px circle at 10% 8%, rgba(245, 176, 65, 0.11), transparent 55%),
+        radial-gradient(600px circle at 90% 15%, rgba(0, 229, 255, 0.09), transparent 55%),
+        radial-gradient(700px circle at 50% 95%, rgba(255, 46, 99, 0.08), transparent 60%);
+    }
+
+    /* ================= Top Navigation Bar ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(7, 7, 11, 0.88);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--rose), var(--neon));
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #07070B;
+      box-shadow: 0 0 24px var(--gold-glow);
+    }
+
+    .brand-title h1 {
+      font-family: 'Readex Pro', 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title h1 span {
+      background: linear-gradient(90deg, var(--gold), #FFE082);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title small {
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* Dual Mode Switcher */
+    .mode-switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(245, 176, 65, 0.22), rgba(255, 46, 99, 0.22));
+      color: var(--text);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-hi);
+      transform: translateY(-1px);
+    }
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-icon { padding: 8px 10px; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F5B041, #E67E22);
+      color: #07070B;
+      box-shadow: 0 6px 22px var(--gold-glow);
+    }
+    .btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-magic {
+      background: linear-gradient(135deg, #F5B041 0%, #FF2E63 55%, #8E44AD 100%);
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 0.94rem;
+      border-radius: 13px;
+      box-shadow: 0 10px 30px rgba(255, 46, 99, 0.38);
+      width: 100%;
+    }
+    .btn-magic:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    /* ================= Main Workspace Layout ================= */
+    .workspace {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 380px 1fr 340px;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    body.mode-magic .workspace {
+      grid-template-columns: 440px 1fr;
+      max-width: 1380px;
+    }
+
+    body.mode-magic .pro-only { display: none !important; }
+    body.mode-pro .magic-only { display: none !important; }
+
+    @media (max-width: 1220px) {
+      .workspace, body.mode-magic .workspace {
+        grid-template-columns: 1fr;
+      }
+      .stage-panel { order: -1; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1220px) { .panel { max-height: none; } }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--gold);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--neon);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed rgba(245, 176, 65, 0.35);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(245, 176, 65, 0.03);
+      transition: 0.22s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .dropzone:hover {
+      border-color: var(--gold);
+      background: rgba(245, 176, 65, 0.08);
+    }
+    .dropzone input { display: none; }
+
+    /* Presets Grid */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .preset-card {
+      position: relative;
+      padding: 11px 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+    .preset-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--p-grad);
+      opacity: 0.1;
+      transition: 0.2s;
+    }
+    .preset-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+    .preset-card.active {
+      border-color: var(--p-col);
+      box-shadow: 0 0 0 1px var(--p-col), 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .preset-card.active::before { opacity: 0.26; }
+    .preset-card b { position: relative; z-index: 1; font-size: 0.84rem; display: block; }
+    .preset-card small { position: relative; z-index: 1; font-size: 0.68rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* Form Controls */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .field label span { color: var(--gold); }
+
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 176, 65, 0.15);
+    }
+    textarea { min-height: 74px; resize: vertical; line-height: 1.5; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
+    /* Toggle Pills */
+    .toggle-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .toggle-pill {
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .toggle-pill.on {
+      background: rgba(245, 176, 65, 0.16);
+      color: #FFE082;
+      border-color: rgba(245, 176, 65, 0.55);
+    }
+
+    /* Tabs inside Pro Inspector */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+    .tab-btn.active { background: var(--bg-card); color: var(--text); }
+    .tab-pane { display: none; flex-direction: column; gap: 12px; }
+    .tab-pane.active { display: flex; }
+
+    /* ================= Center Stage & Monitor ================= */
+    .stage-panel {
+      background: rgba(10, 11, 17, 0.85);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stage-topbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ratio-group {
+      display: flex;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .ratio-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+    .ratio-btn.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+    .monitor-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #141624 0%, #050508 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #previewCanvas {
+      max-width: 100%;
+      max-height: 52vh;
+      border-radius: 10px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.8);
+      background: #000;
+      display: block;
+    }
+
+    .transport-bar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .transport-btns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= Pro NLE Multi-Track Timeline ================= */
+    .timeline-dock {
+      position: relative;
+      z-index: 2;
+      max-width: 1720px;
+      width: calc(100% - 32px);
+      margin: 0 auto 16px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timeline-viewport {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      background: #08090F;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #timelineCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .log-bar {
+      font-size: 0.76rem;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 7px 12px;
+      border-radius: 9px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ================= Modals (API Settings & Export) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 9, 0.86);
+      backdrop-filter: blur(14px);
+      display: none;
+      place-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #11131E;
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--rose), var(--neon));
+      transition: width 0.1s linear;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 10px; }
+  </style>
+</head>
+<body class="mode-magic">
+  <div class="ambient-layer"></div>
+
+  <!-- ================= Top Bar ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div class="brand-title">
+        <h1>AURA <span>NLE STUDIO</span></h1>
+        <small>محرك مونتاج وإخراج سينمائي بالذكاء الاصطناعي</small>
+      </div>
+    </div>
+
+    <div class="mode-switcher">
+      <button class="mode-btn active" id="btnModeMagic">✨ الوضع السحري (Magic)</button>
+      <button class="mode-btn" id="btnModePro">🎛️ وضع الاستوديو (Pro NLE)</button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="btn-ghost btn-icon" id="btnUndo" title="تراجع (Undo)" disabled>↩️</button>
+      <button class="btn-ghost btn-icon" id="btnRedo" title="إعادة (Redo)" disabled>↪️</button>
+      <button class="btn-ghost" id="btnSaveJson">💾 حفظ</button>
+      <label class="btn-ghost" style="cursor:pointer;">
+        📂 فتح
+        <input type="file" id="loadJsonInput" accept=".json" style="display:none;" />
+      </label>
+      <button class="btn-ghost" id="btnOpenAI">🔑 مفاتيح AI</button>
+      <button class="btn-ghost" id="btnLoadDemo">🎬 تجربة فورية</button>
+      <button class="btn-gold" id="btnExport">⬇️ تصدير HD</button>
+    </div>
+  </header>
+
+  <!-- ================= Workspace ================= -->
+  <main class="workspace">
+    <!-- العمود الأيمن: الرفع + المخرج الذكي + القوالب -->
+    <section class="panel">
+      <div class="section-title">
+        <span>1. الفيديو الخام والموسيقى</span>
+        <span class="badge" id="sourceStatus">بانتظار الفيديو</span>
+      </div>
+
+      <label class="dropzone" for="videoInput">
+        <div style="font-size:1.8rem;">🎥</div>
+        <div style="font-weight:800; font-size:0.9rem;">اضغط لرفع الفيديو الخام (MP4 / MOV / WebM)</div>
+        <div style="font-size:0.72rem; color:var(--muted);">يتم تحليل الصوت، قص الصمت، وتوزيع الترجمة والزوم تلقائياً</div>
+        <input type="file" id="videoInput" accept="video/*" />
+      </label>
+
+      <div class="form-grid">
+        <label class="btn-ghost" style="cursor:pointer; font-size:0.76rem;">
+          <span id="bgmLabel">🎵 موسيقى خلفية (Auto-Duck)</span>
+          <input type="file" id="bgmInput" accept="audio/*" style="display:none;" />
+        </label>
+        <label class="btn-ghost" style="cursor:pointer; font-size:0.76rem;">
+          <span id="logoLabel">🏷️ شعار القناة (Watermark)</span>
+          <input type="file" id="logoInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+
+      <div class="section-title">
+        <span>2. قوالب المخرج السينمائي (1-Click)</span>
+      </div>
+      <div class="presets-grid" id="presetsGrid"></div>
+
+      <button class="btn-magic" id="btnAutoDirector">
+        ⚡ مونتاج تلقائي شامل (قص الصمت + AI + مؤثرات)
+      </button>
+
+      <div class="log-bar" id="statusLog">جاهز — ارفع فيديو أو اضغط "🎬 تجربة فورية" لمعاينة المحرك.</div>
+
+      <div class="field">
+        <label>
+          <span>النص والترجمة (قابل للتعديل الفوري)</span>
+          <button class="btn-ghost" id="btnResyncText" style="padding:2px 8px; font-size:0.7rem;">⚡ مزامنة النص</button>
+        </label>
+        <textarea id="captionsTextarea" placeholder="سيظهر هنا النص المُفرّغ بالذكاء الاصطناعي... أو اكتب النص واضغط مزامنة"></textarea>
+      </div>
+    </section>
+
+    <!-- العمود الأوسط: شاشة العرض عالية الدقة -->
+    <section class="panel stage-panel">
+      <div class="stage-topbar">
+        <div class="ratio-group" id="ratioGroup">
+          <button class="ratio-btn active" data-ratio="9:16">ريلز 9:16</button>
+          <button class="ratio-btn" data-ratio="16:9">يوتيوب 16:9</button>
+          <button class="ratio-btn" data-ratio="1:1">مربع 1:1</button>
+        </div>
+        <div class="ratio-group" id="reframeGroup">
+          <button class="ratio-btn active" data-fit="cover">ملء الشاشة</button>
+          <button class="ratio-btn" data-fit="blur">خلفية ضبابية</button>
+        </div>
+        <span class="badge" id="fpsReadout">60 FPS • Hi-DPI</span>
+      </div>
+
+      <div class="monitor-frame">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+
+      <div class="transport-bar">
+        <div class="scrub-row">
+          <span id="timeCurrent">00:00.0</span>
+          <input type="range" id="playheadScrubber" min="0" max="10" step="0.02" value="0" />
+          <span id="timeTotal">00:00.0</span>
+        </div>
+        <div class="transport-btns">
+          <button class="btn-ghost" id="btnRestart">⏮️ البداية</button>
+          <button class="btn-gold" id="btnPlayPause" style="min-width:140px;">▶️ تشغيل</button>
+          <button class="btn-ghost" id="btnTestSfx">🔊 تجربة SFX</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- العمود الأيسر (يظهر في وضع Pro NLE فقط): أدوات التحكم الاحترافية -->
+    <section class="panel pro-only">
+      <div class="tabs">
+                <button class="tab-btn active" data-tab="paneSilence">الصمت والصوت</button>
+        <button class="tab-btn" data-tab="paneFx">الألوان والسينما</button>
+        <button class="tab-btn" data-tab="paneBrand">النص والهوية</button>
+      </div>
+
+      <!-- تبويب 1: قص الصمت و Auto-Ducking و SFX -->
+      <div class="tab-pane active" id="paneSilence">
+        <div class="field">
+          <label>حساسية الصمت (Threshold) <span id="valSilenceDb">-32 dB</span></label>
+          <input type="range" id="rngSilenceDb" min="-55" max="-15" step="1" value="-32" />
+        </div>
+        <div class="field">
+          <label>الحد الأدنى لمدة الصمت <span id="valMinSilence">0.45 ث</span></label>
+          <input type="range" id="rngMinSilence" min="0.2" max="1.5" step="0.05" value="0.45" />
+        </div>
+        <div class="field">
+          <label>هامش الأمان (Padding) <span id="valPadding">0.12 ث</span></label>
+          <input type="range" id="rngPadding" min="0.02" max="0.35" step="0.02" value="0.12" />
+        </div>
+        <button class="btn-ghost" id="btnRunSilenceCut">✂️ تطبيق قص الصمت الآن</button>
+
+        <div class="field">
+          <label>مستوى الموسيقى الخلفية <span id="valBgmVol">35%</span></label>
+          <input type="range" id="rngBgmVol" min="0" max="1" step="0.05" value="0.35" />
+        </div>
+        <div class="toggle-list">
+          <button class="toggle-pill on" data-opt="autoDuck">🦆 Auto-Ducking تلقائي</button>
+          <button class="toggle-pill on" data-opt="sfxEnabled">💥 مؤثرات SFX (Whoosh/Pop)</button>
+        </div>
+      </div>
+
+      <!-- تبويب 2: تصحيح الألوان والسينما -->
+      <div class="tab-pane" id="paneFx">
+        <div class="field">
+          <label>فلتر الألوان السينمائي (LUT)</label>
+          <select id="selColorGrade">
+            <option value="none">طبيعي (Original)</option>
+            <option value="tealOrange">Teal & Orange (هوليوود)</option>
+            <option value="kodak">Kodak Film (دافئ كلاسيكي)</option>
+            <option value="moody">Moody Noir (داكن درامي)</option>
+            <option value="hdr">HDR Viral (تباين وتشبع عالي)</option>
+            <option value="cyber">Cyber Neon (أزرق وبنفسجي)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>تحبيب الفيلم (Film Grain) <span id="valGrain">25%</span></label>
+          <input type="range" id="rngGrain" min="0" max="100" step="5" value="25" />
+        </div>
+        <div class="field">
+          <label>توهج وتظليل الحواف (Vignette) <span id="valVignette">40%</span></label>
+          <input type="range" id="rngVignette" min="0" max="100" step="5" value="40" />
+        </div>
+        <div class="toggle-list">
+          <button class="toggle-pill on" data-opt="lightLeaks">✨ تسرب ضوئي (Light Leaks)</button>
+          <button class="toggle-pill on" data-opt="microShake">🎥 اهتزاز كاميرا طبيعي</button>
+          <button class="toggle-pill on" data-opt="autoZoom">🔍 زوم ديناميكي (Punch-In)</button>
+        </div>
+      </div>
+
+      <!-- تبويب 3: الترجمة والهوية التجارية -->
+      <div class="tab-pane" id="paneBrand">
+        <div class="field">
+          <label>ستايل الترجمة الفيروسية</label>
+          <select id="selCaptionStyle">
+            <option value="hormozi">Hormozi Viral (أصفر + قفز مرن)</option>
+            <option value="mrbeast">MrBeast Pop (بوكس ملون + حدود)</option>
+            <option value="netflix">Netflix Doc (أنيق نظيف)</option>
+            <option value="cyber">Cyber Glow (توهج نيون)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>حجم خط الترجمة <span id="valFontSize">54px</span></label>
+          <input type="range" id="rngFontSize" min="32" max="80" step="2" value="54" />
+        </div>
+        <div class="field">
+          <label>موقع الشعار (Watermark)</label>
+          <select id="selLogoPos">
+            <option value="tr">أعلى اليمين</option>
+            <option value="tl">أعلى اليسار</option>
+            <option value="br">أسفل اليمين</option>
+            <option value="bl">أسفل اليسار</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>حجم الشعار <span id="valLogoSize">14%</span></label>
+            <input type="range" id="rngLogoSize" min="6" max="28" step="1" value="14" />
+          </div>
+          <div class="field">
+            <label>الشفافية <span id="valLogoOpacity">85%</span></label>
+            <input type="range" id="rngLogoOpacity" min="10" max="100" step="5" value="85" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Pro NLE Multi-Track Timeline ================= -->
+  <section class="timeline-dock pro-only">
+    <div class="timeline-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <strong style="color:var(--gold); font-size:0.88rem;">🎞️ الشريط الزمني متعدد المسارات (Multi-Track Timeline)</strong>
+        <span class="badge" id="clipsCountBadge">0 مقاطع نشطة</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-ghost" id="btnAddSfxMarker" style="padding:4px 10px; font-size:0.74rem;">+ إضافة SFX عند المؤشر</button>
+        <button class="btn-ghost" id="btnResetCuts" style="padding:4px 10px; font-size:0.74rem;">↺ إلغاء القص</button>
+      </div>
+    </div>
+    <div class="timeline-viewport" id="timelineViewport">
+      <canvas id="timelineCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- ================= Modal: AI API Settings (BYOK) ================= -->
+  <div class="modal-backdrop" id="aiModal">
+    <div class="modal-box">
+      <h3 style="color:var(--gold);">🔑 إعدادات الذكاء الاصطناعي (BYOK)</h3>
+      <p style="font-size:0.78rem; color:var(--muted); line-height:1.5;">
+        أدخل مفتاح Groq المجاني لتفريغ الكلام بتوقيت كل كلمة (`whisper-large-v3-turbo`) وتحليل اللحظات القوية (`llama-3.3-70b-versatile`)، أو مفتاح Gemini. تُحفظ المفاتيح محلياً في متصفحك فقط.
+      </p>
+      <div class="field">
+        <label>مزوّد الذكاء الاصطناعي</label>
+        <select id="selAiProvider">
+          <option value="groq">Groq API (موصى به — الأسرع للـ Whisper + Llama)</option>
+          <option value="gemini">Google Gemini API</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>مفتاح الـ API</label>
+        <input type="password" id="inpApiKey" placeholder="gsk_... أو AIza..." />
+      </div>
+      <div class="field">
+        <label>رابط Cloudflare Worker Proxy (اختياري لتجاوز الحجب)</label>
+        <input type="text" id="inpProxyUrl" placeholder="https://your-worker.workers.dev" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+        <button class="btn-ghost" id="btnCloseAiModal">إلغاء</button>
+        <button class="btn-gold" id="btnSaveAiSettings">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Modal: High-Bitrate Export ================= -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-box" style="text-align:center;">
+      <h3 id="exportTitle" style="color:var(--gold);">🎬 جاري تصدير الفيديو النهائي...</h3>
+      <p id="exportEta" style="font-size:0.8rem; color:var(--muted);">الوقت المتبقي التقديري: جاري الحساب...</p>
+      <div class="prog-track"><div class="prog-fill" id="exportFill"></div></div>
+      <div id="exportPct" style="font-size:1.2rem; font-weight:900; color:var(--neon);">0%</div>
+      <div id="exportDoneActions" style="display:none; gap:10px; justify-content:center;">
+        <a id="downloadFinalBtn" class="btn-gold" download>💾 تنزيل الفيديو الآن</a>
+        <button class="btn-ghost" id="btnCloseExport">إغلاق</button>
+      </div>
+    </div>
+              </div>
+              <script>
+    /* ==========================================================================
+       AURA NLE STUDIO — Core Architecture (Part 2: Presets, State, Audio & AI)
+       ========================================================================== */
+
+    const $ = (id) => document.getElementById(id);
+
+    // 1. Easing & Spring Physics (No linear robotic animations)
+    const Easing = {
+      cubicOut: (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3),
+      cubicInOut: (t) => {
+        const x = Math.max(0, Math.min(1, t));
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      },
+      springPop: (t) => {
+        const x = Math.max(0, Math.min(1, t));
+        const c4 = (2 * Math.PI) / 3;
+        return x === 0 ? 0 : x === 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * c4) + 1;
+      }
+    };
+
+    // 2. Six 1-Click Director Presets
+    const DIRECTOR_PRESETS = [
+      {
+        id: 'viral', name: 'ريلز فيروسي Viral', icon: '🔥',
+        desc: 'قص صمت سريع، زوم ديناميكي وترجمة هورموزي',
+        color: '#FF2E63', grad: 'linear-gradient(135deg,#FF2E63,#F5B041)',
+        grade: 'hdr', captionStyle: 'hormozi', grain: 15, vignette: 35,
+        lightLeaks: true, microShake: true, autoZoom: true, sfxEnabled: true, autoDuck: true
+      },
+      {
+        id: 'netflix', name: 'وثائقي Netflix', icon: '🎬',
+        desc: 'ألوان Teal & Orange، ترجمة نظيفة وتحبيب فيلم',
+        color: '#E50914', grad: 'linear-gradient(135deg,#E50914,#1F2937)',
+        grade: 'tealOrange', captionStyle: 'netflix', grain: 35, vignette: 55,
+        lightLeaks: true, microShake: false, autoZoom: true, sfxEnabled: true, autoDuck: true
+      },
+      {
+        id: 'podcast', name: 'بودكاست احترافي', icon: '🎙️',
+        desc: 'صوت نقي، توازن ألوان دافئ وتظليل ناعم',
+        color: '#10B981', grad: 'linear-gradient(135deg,#10B981,#065F46)',
+        grade: 'kodak', captionStyle: 'mrbeast', grain: 10, vignette: 30,
+        lightLeaks: false, microShake: false, autoZoom: true, sfxEnabled: false, autoDuck: true
+      },
+      {
+        id: 'luxury', name: 'فخامة تجارية Luxury', icon: '👑',
+        desc: 'إضاءة ذهبية دافئة، حركة ناعمة ولمعان سينمائي',
+        color: '#F5B041', grad: 'linear-gradient(135deg,#F5B041,#78350F)',
+        grade: 'kodak', captionStyle: 'netflix', grain: 25, vignette: 45,
+        lightLeaks: true, microShake: false, autoZoom: true, sfxEnabled: true, autoDuck: true
+      },
+      {
+        id: 'noir', name: 'سينمائي مظلم Noir', icon: '🌑',
+        desc: 'تباين درامي عميق، تحبيب عالي وأجواء غامضة',
+        color: '#94A3B8', grad: 'linear-gradient(135deg,#475569,#0F172A)',
+        grade: 'moody', captionStyle: 'netflix', grain: 55, vignette: 75,
+        lightLeaks: false, microShake: true, autoZoom: true, sfxEnabled: true, autoDuck: true
+      },
+      {
+        id: 'cyber', name: 'تقني Cyber', icon: '⚡',
+        desc: 'ألوان نيون زرقاء، ترجمة متوهجة ومؤثرات إلكترونية',
+        color: '#00E5FF', grad: 'linear-gradient(135deg,#00E5FF,#7C3AED)',
+        grade: 'cyber', captionStyle: 'cyber', grain: 20, vignette: 45,
+        lightLeaks: true, microShake: true, autoZoom: true, sfxEnabled: true, autoDuck: true
+      }
+    ];
+
+    const EMOJI_MAP = [
+      { keys: ['فلوس', 'مال', 'مبيعات', 'ربح', 'سعر', 'دولار', 'money', 'sales'], emoji: '💰' },
+      { keys: ['نار', 'قوي', 'انفجار', 'سريع', 'فيروسي', 'fire', 'viral'], emoji: '🔥' },
+      { keys: ['سر', 'حقيقة', 'مفاجأة', 'اكتشف', 'secret'], emoji: '🤫' },
+      { keys: ['وقت', 'ثانية', 'دقيقة', 'ساعة', 'time'], emoji: '⏱️' },
+      { keys: ['ذكاء', 'فكرة', 'عقل', 'تعلم', 'ai', 'idea'], emoji: '🧠' },
+      { keys: ['قلب', 'حب', 'جميل', 'رائع', 'love'], emoji: '✨' },
+      { keys: ['نجاح', 'هدف', 'قمة', 'فوز', 'win'], emoji: '🚀' }
+    ];
+
+    /* ==========================================================================
+       Central State Store (Undo / Redo + JSON Save / Load)
+       ========================================================================== */
+    class StateStore {
+      constructor() {
+        this.history = [];
+        this.future = [];
+        this.listeners = [];
+        this.data = this.createDefaultState();
+      }
+
+      createDefaultState() {
+        return {
+          mode: 'magic',
+          presetId: 'viral',
+          ratio: '9:16',
+          reframe: 'cover',
+          sourceDuration: 0,
+          timelineDuration: 0,
+          clips: [],       // [{ id, srcStart, srcEnd, tlStart, tlEnd, isHook }]
+          captions: [],    // [{ start, end, isHook, words: [{ word, start, end, isKey, emoji }] }]
+          sfxMarkers: [],  // [{ time, type: 'whoosh'|'pop'|'riser' }]
+          silence: { thresholdDb: -32, minDuration: 0.45, padding: 0.12 },
+          audio: { bgmVol: 0.35, autoDuck: true, sfxEnabled: true },
+          fx: { grade: 'hdr', grain: 15, vignette: 35, lightLeaks: true, microShake: true, autoZoom: true },
+          brand: { captionStyle: 'hormozi', fontSize: 54, logoPos: 'tr', logoSize: 14, logoOpacity: 85 },
+          ai: {
+            provider: localStorage.getItem('aura_ai_provider') || 'groq',
+            apiKey: localStorage.getItem('aura_ai_key') || '',
+            proxyUrl: localStorage.getItem('aura_ai_proxy') || ''
+          }
+        };
+      }
+
+      subscribe(fn) { this.listeners.push(fn); }
+      notify() { this.listeners.forEach(fn => fn(this.data)); }
+
+      snapshot() {
+        const clone = JSON.parse(JSON.stringify(this.data));
+        delete clone.ai;
+        this.history.push(clone);
+        if (this.history.length > 40) this.history.shift();
+        this.future = [];
+        this.updateUndoButtons();
+      }
+
+      mutate(mutatorFn, recordHistory = true) {
+        if (recordHistory) this.snapshot();
+        mutatorFn(this.data);
+        this.recalcTimelineDuration();
+        this.notify();
+      }
+
+      recalcTimelineDuration() {
+        let cursor = 0;
+        for (const clip of this.data.clips) {
+          const len = Math.max(0.05, clip.srcEnd - clip.srcStart);
+          clip.tlStart = cursor;
+          clip.tlEnd = cursor + len;
+          cursor += len;
+        }
+        this.data.timelineDuration = cursor > 0 ? cursor : this.data.sourceDuration;
+      }
+
+      undo() {
+        if (!this.history.length) return;
+        const current = JSON.parse(JSON.stringify(this.data));
+        delete current.ai;
+        this.future.push(current);
+        const prev = this.history.pop();
+        this.data = { ...prev, ai: this.data.ai };
+        this.updateUndoButtons();
+        this.notify();
+      }
+
+      redo() {
+        if (!this.future.length) return;
+        const current = JSON.parse(JSON.stringify(this.data));
+        delete current.ai;
+        this.history.push(current);
+        const next = this.future.pop();
+        this.data = { ...next, ai: this.data.ai };
+        this.updateUndoButtons();
+        this.notify();
+      }
+
+      updateUndoButtons() {
+        $('btnUndo').disabled = this.history.length === 0;
+        $('btnRedo').disabled = this.future.length === 0;
+      }
+
+      exportJSON() {
+        const payload = JSON.parse(JSON.stringify(this.data));
+        delete payload.ai;
+        return JSON.stringify(payload, null, 2);
+      }
+
+      importJSON(jsonStr) {
+        const parsed = JSON.parse(jsonStr);
+        this.snapshot();
+        this.data = { ...this.createDefaultState(), ...parsed, ai: this.data.ai };
+        this.recalcTimelineDuration();
+        this.notify();
+      }
+    }
+
+    /* ==========================================================================
+       Audio Engine: OfflineAudioContext Silence Remover + Synth SFX + Auto-Ducking
+       ========================================================================== */
+    class AudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.dest = null;
+        this.videoSrcNode = null;
+        this.videoGain = null;
+        this.bgmBuffer = null;
+        this.bgmSource = null;
+        this.bgmGain = null;
+        this.sfxGain = null;
+        this.waveformPeaks = [];
+        this.speechMap = []; // RMS energy per 50ms block
+        this.lastTriggeredSfxIdx = -1;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          this.dest = this.ctx.createMediaStreamDestination();
+          this.videoGain = this.ctx.createGain();
+          this.bgmGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+
+          this.videoGain.connect(this.ctx.destination);
+          this.videoGain.connect(this.dest);
+          this.bgmGain.connect(this.ctx.destination);
+          this.bgmGain.connect(this.dest);
+          this.sfxGain.connect(this.ctx.destination);
+          this.sfxGain.connect(this.dest);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      }
+
+      attachVideoElement(videoEl) {
+        this.initContext();
+        if (this.videoSrcNode) {
+          try { this.videoSrcNode.disconnect(); } catch {}
+        }
+        this.videoSrcNode = this.ctx.createMediaElementSource(videoEl);
+        this.videoSrcNode.connect(this.videoGain);
+      }
+
+      async loadBgmFile(file) {
+        this.initContext();
+        const arr = await file.arrayBuffer();
+        this.bgmBuffer = await this.ctx.decodeAudioData(arr);
+      }
+
+      startBgm(offsetSec, baseVol) {
+        this.stopBgm();
+        if (!this.bgmBuffer) return;
+        this.initContext();
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.bgmBuffer;
+        src.loop = true;
+        src.connect(this.bgmGain);
+        this.bgmGain.gain.setValueAtTime(baseVol, this.ctx.currentTime);
+        src.start(0, offsetSec % this.bgmBuffer.duration);
+        this.bgmSource = src;
+      }
+
+      stopBgm() {
+        if (this.bgmSource) {
+          try { this.bgmSource.stop(); } catch {}
+          this.bgmSource = null;
+        }
+      }
+
+      // Real-time Auto-Ducking based on speech RMS map
+      updateAutoDucking(srcTime, baseVol, enabled) {
+        if (!this.bgmGain || !this.ctx) return;
+        const blockIdx = Math.floor(srcTime / 0.05);
+        const energy = this.speechMap[blockIdx] || 0;
+        const isSpeaking = energy > 0.035;
+        const targetVol = (enabled && isSpeaking) ? baseVol * 0.22 : baseVol;
+        this.bgmGain.gain.setTargetAtTime(targetVol, this.ctx.currentTime, 0.08);
+      }
+
+      // True OfflineAudioContext Silence Detection & Waveform Extraction
+      async analyzeVideoAudio(file, silenceCfg) {
+        const arrBuf = await file.arrayBuffer();
+        const tempCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+        const decoded = await tempCtx.decodeAudioData(arrBuf);
+        const channel = decoded.getChannelData(0);
+        const sr = decoded.sampleRate;
+        const duration = decoded.duration;
+
+        // 1. Extract 300 waveform peaks for Multi-Track Timeline
+        const peakCount = 300;
+        const step = Math.max(1, Math.floor(channel.length / peakCount));
+        this.waveformPeaks = [];
+        for (let i = 0; i < peakCount; i++) {
+          let maxVal = 0;
+          const start = i * step;
+          const end = Math.min(channel.length, start + step);
+          for (let j = start; j < end; j += 8) {
+            const v = Math.abs(channel[j]);
+            if (v > maxVal) maxVal = v;
+          }
+          this.waveformPeaks.push(maxVal);
+        }
+
+        // 2. Compute RMS energy per 50ms window
+        const winSamples = Math.floor(sr * 0.05);
+        const totalWins = Math.floor(channel.length / winSamples);
+        this.speechMap = new Float32Array(totalWins);
+        const threshAmp = Math.pow(10, silenceCfg.thresholdDb / 20);
+
+        for (let w = 0; w < totalWins; w++) {
+          let sum = 0;
+          const offset = w * winSamples;
+          for (let s = 0; s < winSamples; s += 4) {
+            const v = channel[offset + s];
+            sum += v * v;
+          }
+          this.speechMap[w] = Math.sqrt(sum / (winSamples / 4));
+        }
+
+        return this.buildNonSilentClips(duration, silenceCfg);
+      }
+
+      buildNonSilentClips(duration, silenceCfg) {
+        if (!this.speechMap.length) {
+          return [{ id: 1, srcStart: 0, srcEnd: duration, tlStart: 0, tlEnd: duration, isHook: false }];
+        }
+        const threshAmp = Math.pow(10, silenceCfg.thresholdDb / 20);
+        const minSilentWins = Math.ceil(silenceCfg.minDuration / 0.05);
+        const clips = [];
+
+        let inSpeech = false;
+        let speechStart = 0;
+        let silentCount = 0;
+
+        for (let i = 0; i < this.speechMap.length; i++) {
+          const loud = this.speechMap[i] >= threshAmp;
+          if (loud) {
+            if (!inSpeech) {
+              inSpeech = true;
+              speechStart = Math.max(0, i * 0.05 - silenceCfg.padding);
+            }
+            silentCount = 0;
+          } else if (inSpeech) {
+            silentCount++;
+            if (silentCount >= minSilentWins) {
+              const speechEnd = Math.min(duration, (i - silentCount + 1) * 0.05 + silenceCfg.padding);
+              if (speechEnd - speechStart >= 0.25) {
+                clips.push({ id: Math.random(), srcStart: speechStart, srcEnd: speechEnd, tlStart: 0, tlEnd: 0, isHook: false });
+              }
+              inSpeech = false;
+              silentCount = 0;
+            }
+          }
+        }
+
+        if (inSpeech) {
+          clips.push({ id: Math.random(), srcStart: speechStart, srcEnd: duration, tlStart: 0, tlEnd: 0, isHook: false });
+        }
+
+        if (!clips.length) {
+          return [{ id: 1, srcStart: 0, srcEnd: duration, tlStart: 0, tlEnd: duration, isHook: false }];
+        }
+
+        // Merge overlapping clips caused by padding
+        const merged = [clips[0]];
+        for (let i = 1; i < clips.length; i++) {
+          const prev = merged[merged.length - 1];
+          if (clips[i].srcStart <= prev.srcEnd + 0.05) {
+            prev.srcEnd = Math.max(prev.srcEnd, clips[i].srcEnd);
+          } else {
+            merged.push(clips[i]);
+          }
+        }
+        return merged;
+      }
+
+      // Procedural Web Audio SFX Synthesizer (Whoosh, Pop, Sub-Drop/Riser)
+      playSFX(type) {
+        this.initContext();
+        const ac = this.ctx;
+        const now = ac.currentTime;
+
+        if (type === 'whoosh') {
+          const len = Math.floor(ac.sampleRate * 0.35);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
+          const src = ac.createBufferSource(); src.buffer = buf;
+          const flt = ac.createBiquadFilter(); flt.type = 'bandpass'; flt.Q.value = 2.4;
+          flt.frequency.setValueAtTime(220, now);
+          flt.frequency.exponentialRampToValueAtTime(2400, now + 0.16);
+          flt.frequency.exponentialRampToValueAtTime(300, now + 0.35);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.45, now + 0.14);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          src.connect(flt); flt.connect(g); g.connect(this.sfxGain);
+          src.start(now);
+        } else if (type === 'pop') {
+          const osc = ac.createOscillator(), g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+          g.gain.setValueAtTime(0.42, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(g); g.connect(this.sfxGain);
+          osc.start(now); osc.stop(now + 0.1);
+        } else if (type === 'riser') {
+          const osc = ac.createOscillator(), g = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(95, now);
+          osc.frequency.exponentialRampToValueAtTime(38, now + 0.55);
+          g.gain.setValueAtTime(0.65, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          osc.connect(g); g.connect(this.sfxGain);
+          osc.start(now); osc.stop(now + 0.6);
+        }
+      }
+    }
+
+    /* ==========================================================================
+       AI Director: BYOK (Groq Whisper + Llama / Gemini + Proxy) + Smart Fallback
+       ========================================================================== */
+    class AIDirector {
+      static detectEmoji(word) {
+        const clean = word.toLowerCase().replace(/[^\u0600-\u06FFa-z0-9]/g, '');
+        for (const item of EMOJI_MAP) {
+          if (item.keys.some(k => clean.includes(k))) return item.emoji;
+        }
+        return '';
+      }
+
+      static groupWordsToCaptions(words, hookIndices = new Set()) {
+        const captions = [];
+        for (let i = 0; i < words.length; i += 3) {
+          const slice = words.slice(i, i + 3).map((w, idx) => ({
+            word: w.word,
+            start: w.start,
+            end: w.end,
+            isKey: idx === 1 || w.word.length >= 6,
+            emoji: this.detectEmoji(w.word)
+          }));
+          const isHook = hookIndices.has(captions.length) || captions.length === 0;
+          captions.push({
+            start: slice[0].start,
+            end: slice[slice.length - 1].end + 0.12,
+            isHook,
+            words: slice
+          });
+        }
+        return captions;
+      }
+
+      static buildLocalFallbackCaptions(text, totalDuration) {
+        const tokens = text.trim().split(/\s+/).filter(Boolean);
+        if (!tokens.length) return [];
+        const perWord = Math.max(0.18, totalDuration / tokens.length);
+        const words = tokens.map((w, i) => ({
+          word: w,
+          start: i * perWord,
+          end: (i + 1) * perWord
+        }));
+        const hooks = new Set([0, Math.floor(tokens.length / 6)]);
+        return this.groupWordsToCaptions(words, hooks);
+      }
+
+      static async runFullAIAnalysis(videoFile, aiConfig, totalDuration, logFn) {
+        const { provider, apiKey, proxyUrl } = aiConfig;
+        if (!apiKey) {
+          logFn('⚡ وضع التحليل المحلي الذكي (بدون مفتاح API): تم توزيع الزوم والـ SFX إيقاعياً.');
+          return null;
+        }
+
+        if (provider === 'groq') {
+          const base = proxyUrl ? proxyUrl.replace(/\/$/, '') : 'https://api.groq.com';
+          logFn('🤖 جاري تفريغ الكلام بتوقيت كل كلمة عبر Groq Whisper-v3-Turbo...');
+          const fd = new FormData();
+          fd.append('file', videoFile);
+          fd.append('model', 'whisper-large-v3-turbo');
+          fd.append('response_format', 'verbose_json');
+          fd.append('timestamp_granularities[]', 'word');
+
+          const res = await fetch(`${base}/openai/v1/audio/transcriptions`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${apiKey}` },
+            body: fd
+          });
+          if (!res.ok) throw new Error(`Groq Whisper HTTP ${res.status}`);
+          const whisperData = await res.json();
+          const transcript = whisperData.text || '';
+
+          // Step 2: Dramatic Hook Analysis via Llama-3.3-70b-versatile
+          let hookSet = new Set([0]);
+          if (transcript.length > 15) {
+            logFn('🧠 جاري تحليل السياق الدرامي وتحديد لحظات الـ Hook عبر Llama-3.3...');
+            try {
+              const chatRes = await fetch(`${base}/openai/v1/chat/completions`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  model: 'llama-3.3-70b-versatile',
+                  temperature: 0.2,
+                  messages: [
+                    { role: 'system', content: 'Return ONLY a JSON array of 2 to 4 integers representing the most impactful 3-word chunk indices (0-based) for punch-in zoom.' },
+                    { role: 'user', content: transcript }
+                  ]
+                          })
+              });
+              if (chatRes.ok) {
+                const cData = await chatRes.json();
+                const match = (cData.choices?.[0]?.message?.content || '').match(/\[[\d,\s]+\]/);
+                if (match) JSON.parse(match[0]).forEach(n => hookSet.add(Number(n)));
+              }
+            } catch {}
+          }
+
+          const captions = (whisperData.words && whisperData.words.length)
+            ? this.groupWordsToCaptions(whisperData.words, hookSet)
+            : this.buildLocalFallbackCaptions(transcript, totalDuration);
+
+          return { transcript, captions };
+        }
+
+        // Gemini API Fallback for Transcript Refinement
+        if (provider === 'gemini') {
+          const base = proxyUrl ? proxyUrl.replace(/\/$/, '') : 'https://generativelanguage.googleapis.com';
+          logFn('🤖 جاري تحليل النص وتوليد تقسيمات الريلز عبر Gemini API...');
+          const existingText = $('captionsTextarea').value.trim() || 'فيديو احترافي جاهز للنشر على منصات التواصل';
+          const res = await fetch(`${base}/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `حسّن هذا النص ليكون مناسباً كترجمة ريلز فيروسية قصيرة بدون أي مقدمات: ${existingText}` }] }]
+            })
+          });
+          if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+          const gData = await res.json();
+          const transcript = gData.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || existingText;
+          return { transcript, captions: this.buildLocalFallbackCaptions(transcript, totalDuration) };
+        }
+        return null;
+      }
+                }
+                    /* ==========================================================================
+       High-DPI Render Pipeline (Canvas + Physics + Cinema FX + Viral Captions)
+       ========================================================================== */
+    class RenderPipeline {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d', { alpha: false });
+        this.grainCanvas = this.createGrainTexture();
+        this.logicalW = 720;
+        this.logicalH = 1280;
+        this.setRatio('9:16');
+      }
+
+      createGrainTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const g = c.getContext('2d');
+        const img = g.createImageData(128, 128);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = Math.random() * 255;
+          img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+          img.data[i + 3] = 36;
+        }
+        g.putImageData(img, 0, 0);
+        return c;
+      }
+
+      setRatio(ratio) {
+        if (ratio === '9:16') { this.logicalW = 720; this.logicalH = 1280; }
+        else if (ratio === '16:9') { this.logicalW = 1280; this.logicalH = 720; }
+        else { this.logicalW = 1080; this.logicalH = 1080; }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        this.canvas.width = Math.round(this.logicalW * dpr);
+        this.canvas.height = Math.round(this.logicalH * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      getFilterCSS(grade) {
+        switch (grade) {
+          case 'tealOrange': return 'contrast(1.16) saturate(1.22) hue-rotate(-6deg)';
+          case 'kodak': return 'contrast(1.1) saturate(1.18) sepia(0.18) brightness(1.02)';
+          case 'moody': return 'contrast(1.28) saturate(0.72) brightness(0.88)';
+          case 'hdr': return 'contrast(1.22) saturate(1.36) brightness(1.04)';
+          case 'cyber': return 'contrast(1.2) saturate(1.3) hue-rotate(14deg)';
+          default: return 'none';
+        }
+      }
+
+      roundRect(x, y, w, h, r) {
+        const c = this.ctx;
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      drawSourceVideo(videoEl, isDemo, tlTime, scale, ox, oy, blurPx, grade) {
+        const c = this.ctx, W = this.logicalW, H = this.logicalH;
+        c.save();
+        c.filter = blurPx > 0 ? `blur(${blurPx}px) brightness(0.42)` : this.getFilterCSS(grade);
+
+        if (videoEl && videoEl.readyState >= 2) {
+          const vw = videoEl.videoWidth || 1280, vh = videoEl.videoHeight || 720;
+          const vr = vw / vh, cr = W / H;
+          let dw, dh;
+          if (vr > cr) { dh = H * scale; dw = dh * vr; }
+          else { dw = W * scale; dh = dw / vr; }
+          c.drawImage(videoEl, (W - dw) / 2 + ox, (H - dh) / 2 + oy, dw, dh);
+        } else if (isDemo) {
+          const bg = c.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, '#0B1020'); bg.addColorStop(0.5, '#1D1836'); bg.addColorStop(1, '#2D0F29');
+          c.fillStyle = bg; c.fillRect(0, 0, W, H);
+          const cx = W / 2 + Math.sin(tlTime * 1.1) * 35 + ox;
+          const cy = H * 0.44 + oy;
+          const rad = c.createRadialGradient(cx, cy, 15, cx, cy, Math.min(W, H) * 0.55 * scale);
+          rad.addColorStop(0, 'rgba(245, 176, 65, 0.35)');
+          rad.addColorStop(0.5, 'rgba(255, 46, 99, 0.22)');
+          rad.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = rad; c.fillRect(0, 0, W, H);
+          c.filter = 'none';
+          c.font = `${Math.round(Math.min(W, H) * 0.2 * scale)}px sans-serif`;
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText('🎬', W / 2 + ox, cy);
+        }
+        c.filter = 'none';
+        c.restore();
+      }
+
+      renderFrame(state, videoEl, isDemo, logoImg, tlTime, srcTime, activeClip) {
+        const c = this.ctx, W = this.logicalW, H = this.logicalH;
+        c.fillStyle = '#07070B';
+        c.fillRect(0, 0, W, H);
+
+        if (!videoEl && !isDemo) {
+          c.fillStyle = '#8E9BAE';
+          c.font = '800 24px Cairo, sans-serif';
+          c.textAlign = 'center';
+          c.fillText('ارفع فيديو خام أو اضغط "🎬 تجربة فورية"', W / 2, H / 2);
+          return;
+        }
+
+        // Dynamic Punch-In Zoom (1.0x -> 1.15x with Cubic-Out Easing)
+        const capIdx = state.captions.findIndex(cap => srcTime >= cap.start && srcTime <= cap.end);
+        const activeCap = capIdx >= 0 ? state.captions[capIdx] : null;
+        let zoom = 1.0;
+        if (state.fx.autoZoom) {
+          const isHook = (activeCap && activeCap.isHook) || (activeClip && activeClip.isHook) || (capIdx % 2 === 1);
+          const localProgress = activeCap ? Math.min(1, (srcTime - activeCap.start) / 0.45) : 1;
+          zoom = isHook ? (1.0 + 0.15 * Easing.cubicOut(localProgress)) : 1.02;
+        }
+
+        // Organic Handheld Micro-Shake
+        const shakeX = state.fx.microShake ? Math.sin(tlTime * 3.7) * 5 + Math.cos(tlTime * 7.1) * 2.5 : 0;
+        const shakeY = state.fx.microShake ? Math.cos(tlTime * 4.3) * 4 + Math.sin(tlTime * 6.5) * 2 : 0;
+
+        // Auto-Reframe (Cover vs Blur Frame)
+        if (state.reframe === 'blur') {
+          this.drawSourceVideo(videoEl, isDemo, tlTime, 1.25, 0, 0, 24, state.fx.grade);
+          const padX = W * 0.06, padY = H * 0.12;
+          const fw = W - padX * 2, fh = H - padY * 2;
+          c.save();
+          this.roundRect(padX, padY, fw, fh, 26);
+          c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = 35;
+          c.fillStyle = '#000'; c.fill(); c.shadowBlur = 0;
+          c.clip();
+          this.drawSourceVideo(videoEl, isDemo, tlTime, zoom, shakeX, shakeY, 0, state.fx.grade);
+          c.restore();
+          c.strokeStyle = 'rgba(255,255,255,0.2)'; c.lineWidth = 2;
+          this.roundRect(padX, padY, fw, fh, 26); c.stroke();
+        } else {
+          this.drawSourceVideo(videoEl, isDemo, tlTime, zoom, shakeX, shakeY, 0, state.fx.grade);
+        }
+
+        // Light Leaks
+        if (state.fx.lightLeaks) {
+          c.save();
+          c.globalCompositeOperation = 'screen';
+          const lx = W * (0.2 + 0.6 * Math.sin(tlTime * 0.65));
+          const lk = c.createRadialGradient(lx, H * 0.14, 10, lx, H * 0.14, W * 0.65);
+          lk.addColorStop(0, 'rgba(245, 176, 65, 0.28)');
+          lk.addColorStop(0.5, 'rgba(255, 46, 99, 0.12)');
+          lk.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = lk; c.fillRect(0, 0, W, H);
+          c.restore();
+        }
+
+        // Vignette
+        if (state.fx.vignette > 0) {
+          const vAlpha = (state.fx.vignette / 100) * 0.85;
+          const vig = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.max(W, H) * 0.72);
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, `rgba(0,0,0,${vAlpha})`);
+          c.fillStyle = vig; c.fillRect(0, 0, W, H);
+        }
+
+        // Dynamic Film Grain
+        if (state.fx.grain > 0) {
+          c.save();
+          c.globalAlpha = (state.fx.grain / 100) * 0.45;
+          c.drawImage(this.grainCanvas, -(Math.random() * 50), -(Math.random() * 50), W + 70, H + 70);
+          c.restore();
+        }
+
+        // Brand Kit Watermark
+        if (logoImg) {
+          const size = Math.round(Math.min(W, H) * (state.brand.logoSize / 100));
+          const m = 28;
+          let lx = W - size - m, ly = m;
+          if (state.brand.logoPos === 'tl') { lx = m; ly = m; }
+          else if (state.brand.logoPos === 'br') { lx = W - size - m; ly = H - size - m; }
+          else if (state.brand.logoPos === 'bl') { lx = m; ly = H - size - m; }
+          c.save();
+          c.globalAlpha = state.brand.logoOpacity / 100;
+          this.roundRect(lx, ly, size, size, 12);
+          c.clip();
+          c.drawImage(logoImg, lx, ly, size, size);
+          c.restore();
+        }
+
+        // Viral Kinetic Captions
+        if (activeCap) {
+          this.drawViralCaptions(activeCap, srcTime, state.brand);
+        }
+      }
+
+      drawViralCaptions(cap, srcTime, brand) {
+        const c = this.ctx, W = this.logicalW, H = this.logicalH;
+        const localT = Math.min(1, (srcTime - cap.start) / 0.24);
+        const pop = Easing.springPop(localT);
+        const style = brand.captionStyle;
+        const fs = brand.fontSize;
+
+        c.save();
+        c.translate(W / 2, H * 0.72);
+        c.scale(0.82 + 0.18 * pop, 0.82 + 0.18 * pop);
+        c.font = `900 ${fs}px Cairo, sans-serif`;
+        c.textBaseline = 'middle';
+
+        const gap = 16;
+        const widths = cap.words.map(w => c.measureText(w.word + (w.emoji ? ' ' + w.emoji : '')).width);
+        const totalW = widths.reduce((a, b) => a + b, 0) + gap * (cap.words.length - 1);
+        let cursorX = totalW / 2; // RTL layout
+
+        cap.words.forEach((wObj, i) => {
+          const label = wObj.word + (wObj.emoji ? ' ' + wObj.emoji : '');
+          const w = widths[i];
+          const cx = cursorX - w / 2;
+          const isSpeaking = srcTime >= wObj.start && srcTime <= wObj.end;
+
+          c.save();
+          c.translate(cx, 0);
+          if (isSpeaking && (style === 'hormozi' || style === 'mrbeast')) {
+            c.scale(wObj.isKey ? 1.2 : 1.12, wObj.isKey ? 1.2 : 1.12);
+          }
+
+          if (style === 'mrbeast' && isSpeaking) {
+            c.fillStyle = '#FF2E63';
+            c.shadowColor = 'rgba(255,46,99,0.55)'; c.shadowBlur = 18;
+            this.roundRect(-w / 2 - 14, -fs / 2 - 8, w + 28, fs + 16, 12);
+            c.fill(); c.shadowBlur = 0;
+          }
+
+          c.textAlign = 'center';
+          if (style === 'hormozi') {
+            c.lineWidth = 11; c.strokeStyle = '#000'; c.lineJoin = 'round';
+            c.strokeText(label, 0, 0);
+            c.fillStyle = isSpeaking ? '#FACC15' : '#FFFFFF';
+            c.fillText(label, 0, 0);
+          } else if (style === 'cyber') {
+            c.shadowColor = isSpeaking ? '#00E5FF' : '#FF2E63';
+            c.shadowBlur = isSpeaking ? 26 : 10;
+            c.fillStyle = isSpeaking ? '#67E8F9' : '#FFFFFF';
+            c.fillText(label, 0, 0);
+          } else if (style === 'netflix') {
+            c.shadowColor = 'rgba(0,0,0,0.9)'; c.shadowBlur = 16;
+            c.fillStyle = isSpeaking ? '#F5B041' : 'rgba(255,255,255,0.9)';
+            c.fillText(label, 0, 0);
+          } else {
+            c.lineWidth = 8; c.strokeStyle = '#000'; c.lineJoin = 'round';
+            c.strokeText(label, 0, 0);
+            c.fillStyle = '#FFFFFF';
+            c.fillText(label, 0, 0);
+          }
+          c.restore();
+          cursorX -= (w + gap);
+        });
+        c.restore();
+      }
+    }
+
+    /* ==========================================================================
+       Pro NLE Multi-Track Timeline Renderer
+       ========================================================================== */
+    class TimelineRenderer {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+      }
+
+      render(state, peaks, currentTime) {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const W = Math.max(300, Math.floor(rect.width));
+        const H = Math.max(150, Math.floor(rect.height));
+        if (this.canvas.width !== W || this.canvas.height !== H) {
+          this.canvas.width = W; this.canvas.height = H;
+        }
+        const c = this.ctx;
+        c.fillStyle = '#08090F';
+        c.fillRect(0, 0, W, H);
+
+        const dur = Math.max(0.1, state.timelineDuration || state.sourceDuration || 10);
+
+        // Track backgrounds
+        const tracks = [
+          { y: 24, h: 36, label: 'VIDEO CLIPS', color: 'rgba(245,176,65,0.16)', border: '#F5B041' },
+          { y: 66, h: 38, label: 'AUDIO WAVE', color: 'rgba(16,185,129,0.12)', border: '#10B981' },
+          { y: 110, h: 26, label: 'CAPTIONS', color: 'rgba(0,229,255,0.14)', border: '#00E5FF' },
+          { y: 142, h: 22, label: 'SFX / FX', color: 'rgba(255,46,99,0.14)', border: '#FF2E63' }
+        ];
+
+        // Time ruler
+        c.fillStyle = '#11131E';
+        c.fillRect(0, 0, W, 20);
+        c.fillStyle = '#64748B';
+        c.font = '10px monospace';
+        for (let i = 0; i <= 10; i++) {
+          const x = (i / 10) * W;
+          c.fillRect(x, 14, 1, 6);
+          c.fillText(`${((i / 10) * dur).toFixed(1)}s`, x + 4, 11);
+        }
+
+        tracks.forEach(tr => {
+          c.fillStyle = 'rgba(255,255,255,0.02)';
+          c.fillRect(0, tr.y, W, tr.h);
+          c.fillStyle = 'rgba(255,255,255,0.28)';
+          c.font = '700 9px Cairo, sans-serif';
+          c.fillText(tr.label, 8, tr.y + 12);
+        });
+
+        // 1. Video Clips Track
+        state.clips.forEach((clip, idx) => {
+          const x = (clip.tlStart / dur) * W;
+          const w = Math.max(4, ((clip.tlEnd - clip.tlStart) / dur) * W - 2);
+          c.fillStyle = clip.isHook ? 'rgba(255,46,99,0.35)' : tracks[0].color;
+          c.fillRect(x, tracks[0].y + 2, w, tracks[0].h - 4);
+          c.strokeStyle = clip.isHook ? '#FF2E63' : tracks[0].border;
+          c.strokeRect(x, tracks[0].y + 2, w, tracks[0].h - 4);
+          if (w > 34) {
+            c.fillStyle = '#F8FAFC'; c.font = '700 10px Cairo';
+            c.fillText(`#${idx + 1}`, x + 6, tracks[0].y + 22);
+          }
+        });
+
+        // 2. Real Audio Waveform Track
+        if (peaks.length) {
+          const midY = tracks[1].y + tracks[1].h / 2;
+          c.fillStyle = '#10B981';
+          const barW = Math.max(1.5, W / peaks.length);
+          peaks.forEach((pk, i) => {
+            const h = Math.max(2, pk * (tracks[1].h - 6));
+            c.fillRect(i * barW, midY - h / 2, Math.max(1, barW - 1), h);
+          });
+        }
+
+        // 3. Captions Track
+        state.captions.forEach(cap => {
+          const x = (cap.start / Math.max(0.1, state.sourceDuration || dur)) * W;
+          const w = Math.max(8, ((cap.end - cap.start) / Math.max(0.1, state.sourceDuration || dur)) * W - 2);
+          c.fillStyle = tracks[2].color;
+          c.fillRect(x, tracks[2].y + 2, w, tracks[2].h - 4);
+          c.strokeStyle = tracks[2].border;
+          c.strokeRect(x, tracks[2].y + 2, w, tracks[2].h - 4);
+        });
+
+        // 4. SFX Markers Track
+        state.sfxMarkers.forEach(m => {
+          const x = (m.time / dur) * W;
+          c.fillStyle = '#FF2E63';
+          c.beginPath(); c.arc(x, tracks[3].y + 11, 5, 0, Math.PI * 2); c.fill();
+        });
+
+        // Playhead
+        const px = Math.min(W, Math.max(0, (currentTime / dur) * W));
+        c.fillStyle = '#F5B041';
+        c.fillRect(px - 1, 0, 2, H);
+        c.beginPath(); c.moveTo(px - 6, 0); c.lineTo(px + 6, 0); c.lineTo(px, 9); c.fill();
+      }
+    }
+
+    /* ==========================================================================
+       Main Application Controller (AuraStudioApp)
+       ========================================================================== */
+    class AuraStudioApp {
+      constructor() {
+        this.store = new StateStore();
+        this.audio = new AudioEngine();
+        this.renderer = new RenderPipeline($('previewCanvas'));
+        this.timeline = new TimelineRenderer($('timelineCanvas'));
+
+        this.videoFile = null;
+        this.videoEl = null;
+        this.logoImg = null;
+        this.isDemo = false;
+        this.isPlaying = false;
+        this.isExporting = false;
+        this.tlTime = 0;
+        this.lastTs = 0;
+        this.rafId = null;
+        this.mediaRecorder = null;
+        this.recordedChunks = [];
+        this.exportStartTime = 0;
+
+        this.initPresetsUI();
+        this.bindEvents();
+        this.store.subscribe((s) => this.syncUIWithState(s));
+        this.syncUIWithState(this.store.data);
+      }
+
+      log(msg) { $('statusLog').textContent = msg; }
+      fmtTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = (sec % 60).toFixed(1).padStart(4, '0');
+        return `${String(m).padStart(2, '0')}:${s}`;
+      }
+
+      mapTimelineToSource(tlTime) {
+        const clips = this.store.data.clips;
+        if (!clips.length) return { srcTime: tlTime, clip: null };
+        for (const clip of clips) {
+          if (tlTime >= clip.tlStart && tlTime <= clip.tlEnd) {
+            return { srcTime: clip.srcStart + (tlTime - clip.tlStart), clip };
+          }
+        }
+        const last = clips[clips.length - 1];
+        return { srcTime: last.srcEnd, clip: last };
+      }
+
+      initPresetsUI() {
+        $('presetsGrid').innerHTML = '';
+        DIRECTOR_PRESETS.forEach(p => {
+          const card = document.createElement('div');
+          card.className = `preset-card ${p.id === this.store.data.presetId ? 'active' : ''}`;
+          card.style.setProperty('--p-col', p.color);
+          card.style.setProperty('--p-grad', p.grad);
+          card.innerHTML = `<b>${p.icon} ${p.name}</b><small>${p.desc}</small>`;
+          card.onclick = () => this.applyPreset(p);
+          $('presetsGrid').appendChild(card);
+        });
+      }
+
+      applyPreset(p) {
+        this.store.mutate(s => {
+          s.presetId = p.id;
+          s.fx.grade = p.grade;
+          s.fx.grain = p.grain;
+          s.fx.vignette = p.vignette;
+          s.fx.lightLeaks = p.lightLeaks;
+          s.fx.microShake = p.microShake;
+          s.fx.autoZoom = p.autoZoom;
+          s.brand.captionStyle = p.captionStyle;
+          s.audio.sfxEnabled = p.sfxEnabled;
+          s.audio.autoDuck = p.autoDuck;
+        });
+        this.log(`🎨 تم تطبيق قالب "${p.name}" بالكامل.`);
+      }
+
+      syncUIWithState(s) {
+        document.body.className = s.mode === 'pro' ? 'mode-pro' : 'mode-magic';
+        $('btnModeMagic').classList.toggle('active', s.mode === 'magic');
+        $('btnModePro').classList.toggle('active', s.mode === 'pro');
+
+        this.initPresetsUI();
+        this.renderer.setRatio(s.ratio);
+
+        document.querySelectorAll('#ratioGroup .ratio-btn').forEach(b => b.classList.toggle('active', b.dataset.ratio === s.ratio));
+        document.querySelectorAll('#reframeGroup .ratio-btn').forEach(b => b.classList.toggle('active', b.dataset.fit === s.reframe));
+
+        $('rngSilenceDb').value = s.silence.thresholdDb; $('valSilenceDb').textContent = `${s.silence.thresholdDb} dB`;
+        $('rngMinSilence').value = s.silence.minDuration; $('valMinSilence').textContent = `${s.silence.minDuration} ث`;
+        $('rngPadding').value = s.silence.padding; $('valPadding').textContent = `${s.silence.padding} ث`;
+        $('rngBgmVol').value = s.audio.bgmVol; $('valBgmVol').textContent = `${Math.round(s.audio.bgmVol * 100)}%`;
+
+        $('selColorGrade').value = s.fx.grade;
+        $('rngGrain').value = s.fx.grain; $('valGrain').textContent = `${s.fx.grain}%`;
+        $('rngVignette').value = s.fx.vignette; $('valVignette').textContent = `${s.fx.vignette}%`;
+        $('selCaptionStyle').value = s.brand.captionStyle;
+        $('rngFontSize').value = s.brand.fontSize; $('valFontSize').textContent = `${s.brand.fontSize}px`;
+        $('selLogoPos').value = s.brand.logoPos;
+        $('rngLogoSize').value = s.brand.logoSize; $('valLogoSize').textContent = `${s.brand.logoSize}%`;
+        $('rngLogoOpacity').value = s.brand.logoOpacity; $('valLogoOpacity').textContent = `${s.brand.logoOpacity}%`;
+
+        document.querySelectorAll('.toggle-pill').forEach(btn => {
+          const k = btn.dataset.opt;
+          const val = (k in s.fx) ? s.fx[k] : s.audio[k];
+          btn.classList.toggle('on', Boolean(val));
+        });
+
+        const dur = Math.max(0.1, s.timelineDuration || s.sourceDuration || 10);
+        $('playheadScrubber').max = dur;
+        $('timeTotal').textContent = this.fmtTime(dur);
+        $('clipsCountBadge').textContent = `${s.clips.length} مقاطع نشطة`;
+
+        this.renderNow();
+      }
+
+      renderNow() {
+        const { srcTime, clip } = this.mapTimelineToSource(this.tlTime);
+                this.renderer.renderFrame(this.store.data, this.videoEl, this.isDemo, this.logoImg, this.tlTime, srcTime, clip);
+        if (this.store.data.mode === 'pro') {
+          this.timeline.render(this.store.data, this.audio.waveformPeaks, this.tlTime);
+        }
+        $('timeCurrent').textContent = this.fmtTime(this.tlTime);
+        $('playheadScrubber').value = this.tlTime;
+      }
+
+      playLoop(ts) {
+        if (!this.isPlaying) return;
+        if (!this.lastTs) this.lastTs = ts;
+        const dt = Math.min(0.1, (ts - this.lastTs) / 1000);
+        this.lastTs = ts;
+
+        this.tlTime += dt;
+        const total = Math.max(0.1, this.store.data.timelineDuration || this.store.data.sourceDuration);
+        if (this.tlTime >= total) {
+          if (this.isExporting) { this.finishExport(); return; }
+          this.tlTime = 0;
+          this.audio.lastTriggeredSfxIdx = -1;
+          this.audio.startBgm(0, this.store.data.audio.bgmVol);
+        }
+
+        const { srcTime } = this.mapTimelineToSource(this.tlTime);
+
+        // Sync Video Element to Cut Timeline
+        if (this.videoEl && !this.isDemo) {
+          if (Math.abs(this.videoEl.currentTime - srcTime) > 0.22) {
+            this.videoEl.currentTime = srcTime;
+          }
+          if (this.videoEl.paused) this.videoEl.play().catch(() => {});
+        }
+
+        // Real-time Auto-Ducking
+        this.audio.updateAutoDucking(srcTime, this.store.data.audio.bgmVol, this.store.data.audio.autoDuck);
+
+        // Trigger SFX Markers
+        if (this.store.data.audio.sfxEnabled) {
+          this.store.data.sfxMarkers.forEach((m, idx) => {
+            if (Math.abs(this.tlTime - m.time) < 0.06 && this.audio.lastTriggeredSfxIdx !== idx) {
+              this.audio.lastTriggeredSfxIdx = idx;
+              this.audio.playSFX(m.type);
+            }
+          });
+        }
+
+        this.renderNow();
+
+        if (this.isExporting) {
+          const pct = Math.min(100, Math.round((this.tlTime / total) * 100));
+          const elapsed = (performance.now() - this.exportStartTime) / 1000;
+          const eta = pct > 2 ? Math.max(0, Math.round((elapsed / pct) * (100 - pct))) : '...';
+          $('exportFill').style.width = `${pct}%`;
+          $('exportPct').textContent = `${pct}%`;
+          $('exportEta').textContent = `الوقت المتبقي التقديري: ${eta} ثانية`;
+        }
+
+        this.rafId = requestAnimationFrame((t) => this.playLoop(t));
+      }
+
+      togglePlay() {
+        if (!this.videoEl && !this.isDemo) return alert('ارفع فيديو خام أو اضغط "🎬 تجربة فورية" أولاً.');
+        this.isPlaying = !this.isPlaying;
+        if (this.isPlaying) {
+          $('btnPlayPause').textContent = '⏸️ إيقاف مؤقت';
+          this.lastTs = 0;
+          this.audio.initContext();
+          this.audio.startBgm(this.tlTime, this.store.data.audio.bgmVol);
+          this.rafId = requestAnimationFrame((t) => this.playLoop(t));
+        } else {
+          $('btnPlayPause').textContent = '▶️ تشغيل';
+          cancelAnimationFrame(this.rafId);
+          this.audio.stopBgm();
+          if (this.videoEl) this.videoEl.pause();
+        }
+      }
+
+      async runAutoDirector() {
+        if (!this.videoEl && !this.isDemo) return alert('ارفع فيديو خام أولاً!');
+        this.log('⏳ جاري تشغيل المخرج الذكي الشامل (تحليل الصوت + قص الصمت + AI)...');
+
+        let newClips = this.store.data.clips;
+        if (this.videoFile) {
+          try {
+            newClips = await this.audio.analyzeVideoAudio(this.videoFile, this.store.data.silence);
+          } catch (e) {
+            this.log('⚠️ تعذر تحليل الصوت، سيتم استخدام المقطع الكامل.');
+          }
+        }
+
+        const sfxMarkers = [];
+        let cursor = 0;
+        newClips.forEach((c, idx) => {
+          if (idx > 0) sfxMarkers.push({ time: cursor, type: 'whoosh' });
+          cursor += (c.srcEnd - c.srcStart);
+        });
+
+        let aiResult = null;
+        try {
+          aiResult = await AIDirector.runFullAIAnalysis(this.videoFile, this.store.data.ai, this.store.data.sourceDuration, (m) => this.log(m));
+        } catch (err) {
+          this.log(`⚠️ تعذر الاتصال بالـ AI (${err.message}) — تم التبديل للوضع المحلي الذكي.`);
+        }
+
+        this.store.mutate(s => {
+          s.clips = newClips;
+          s.sfxMarkers = sfxMarkers;
+          if (aiResult) {
+            $('captionsTextarea').value = aiResult.transcript;
+            s.captions = aiResult.captions;
+          } else if ($('captionsTextarea').value.trim()) {
+            s.captions = AIDirector.buildLocalFallbackCaptions($('captionsTextarea').value, s.sourceDuration);
+          }
+        });
+
+        this.tlTime = 0;
+        this.log(`✅ اكتمل المونتاج التلقائي! (${newClips.length} مقاطع نشطة، ${sfxMarkers.length} مؤثرات SFX).`);
+        if (!this.isPlaying) this.togglePlay();
+      }
+
+      startExport() {
+        if (!this.videoEl && !this.isDemo) return alert('لا يوجد فيديو لتصديره!');
+        if (this.isPlaying) this.togglePlay();
+
+        $('exportModal').classList.add('open');
+        $('exportDoneActions').style.display = 'none';
+        $('exportTitle').textContent = '🎬 جاري تصدير الفيديو النهائي بجودة عالية...';
+        $('exportFill').style.width = '0%';
+        $('exportPct').textContent = '0%';
+
+        this.audio.initContext();
+        const videoStream = $('previewCanvas').captureStream(30);
+        const tracks = [...videoStream.getVideoTracks()];
+        if (this.audio.dest) tracks.push(...this.audio.dest.getAudioTracks());
+
+        const mime = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']
+          .find(m => MediaRecorder.isTypeSupported(m)) || '';
+
+        this.recordedChunks = [];
+        this.mediaRecorder = new MediaRecorder(new MediaStream(tracks), {
+          mimeType: mime || undefined,
+          videoBitsPerSecond: 6500000
+        });
+
+        this.mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) this.recordedChunks.push(e.data); };
+        this.mediaRecorder.onstop = () => {
+          const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+          const blob = new Blob(this.recordedChunks, { type: mime || 'video/webm' });
+          $('downloadFinalBtn').href = URL.createObjectURL(blob);
+          $('downloadFinalBtn').download = `AURA-NLE-${Date.now()}.${ext}`;
+          $('exportTitle').textContent = '✅ الفيديو جاهز للتنزيل والنشر!';
+          $('exportEta').textContent = `الحجم: ${(blob.size / 1048576).toFixed(2)} MB • الصيغة: ${ext.toUpperCase()}`;
+          $('exportFill').style.width = '100%';
+          $('exportPct').textContent = '100%';
+          $('exportDoneActions').style.display = 'flex';
+        };
+
+        this.isExporting = true;
+        this.isPlaying = true;
+        this.tlTime = 0;
+        this.lastTs = 0;
+        this.exportStartTime = performance.now();
+        this.audio.lastTriggeredSfxIdx = -1;
+        this.mediaRecorder.start();
+        this.audio.startBgm(0, this.store.data.audio.bgmVol);
+        this.rafId = requestAnimationFrame((t) => this.playLoop(t));
+      }
+
+      finishExport() {
+        this.isExporting = false;
+        this.isPlaying = false;
+        cancelAnimationFrame(this.rafId);
+        this.audio.stopBgm();
+        if (this.videoEl) this.videoEl.pause();
+        $('btnPlayPause').textContent = '▶️ تشغيل';
+        if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') this.mediaRecorder.stop();
+      }
+
+      bindEvents() {
+        $('btnModeMagic').onclick = () => this.store.mutate(s => s.mode = 'magic', false);
+        $('btnModePro').onclick = () => this.store.mutate(s => s.mode = 'pro', false);
+
+        $('btnUndo').onclick = () => this.store.undo();
+        $('btnRedo').onclick = () => this.store.redo();
+        $('btnSaveJson').onclick = () => {
+          const blob = new Blob([this.store.exportJSON()], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = `aura-project-${Date.now()}.json`; a.click();
+          this.log('💾 تم حفظ ملف المشروع (JSON) بنجاح.');
+        };
+        $('loadJsonInput').onchange = async (e) => {
+          if (!e.target.files[0]) return;
+          try {
+            this.store.importJSON(await e.target.files[0].text());
+            this.log('📂 تم استعادة المشروع بنجاح.');
+          } catch { alert('ملف JSON غير صالح!'); }
+          e.target.value = '';
+        };
+
+        $('videoInput').onchange = async (e) => {
+          const file = e.target.files[0]; if (!file) return;
+          this.videoFile = file; this.isDemo = false;
+          if (this.videoEl) { this.videoEl.pause(); this.videoEl.src = ''; }
+          const v = document.createElement('video');
+          v.src = URL.createObjectURL(file); v.playsInline = true; v.preload = 'auto';
+          v.onloadedmetadata = async () => {
+            this.videoEl = v;
+            this.audio.attachVideoElement(v);
+            $('sourceStatus').textContent = `✅ جاهز (${this.fmtTime(v.duration)})`;
+            this.store.mutate(s => {
+              s.sourceDuration = v.duration;
+              s.clips = [{ id: 1, srcStart: 0, srcEnd: v.duration, tlStart: 0, tlEnd: v.duration, isHook: false }];
+            });
+            this.log('🎥 تم تحميل الفيديو — اضغط "مونتاج تلقائي شامل" أو عدّل يدوياً.');
+          };
+        };
+
+        $('bgmInput').onchange = async (e) => {
+          if (!e.target.files[0]) return;
+          await this.audio.loadBgmFile(e.target.files[0]);
+          $('bgmLabel').textContent = `✅ ${e.target.files[0].name.slice(0, 14)}`;
+          this.log('🎵 تم تحميل الموسيقى الخلفية وتفعيل Auto-Ducking.');
+        };
+
+        $('logoInput').onchange = (e) => {
+          if (!e.target.files[0]) return;
+          const img = new Image();
+          img.onload = () => { this.logoImg = img; $('logoLabel').textContent = '✅ تم رفع الشعار'; this.renderNow(); };
+          img.src = URL.createObjectURL(e.target.files[0]);
+        };
+
+        document.querySelectorAll('#ratioGroup .ratio-btn').forEach(b => b.onclick = () => this.store.mutate(s => s.ratio = b.dataset.ratio));
+        document.querySelectorAll('#reframeGroup .ratio-btn').forEach(b => b.onclick = () => this.store.mutate(s => s.reframe = b.dataset.fit));
+
+        document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+          document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          b.classList.add('active'); $(b.dataset.tab).classList.add('active');
+        });
+
+        $('rngSilenceDb').oninput = (e) => this.store.mutate(s => s.silence.thresholdDb = Number(e.target.value), false);
+        $('rngMinSilence').oninput = (e) => this.store.mutate(s => s.silence.minDuration = Number(e.target.value), false);
+        $('rngPadding').oninput = (e) => this.store.mutate(s => s.silence.padding = Number(e.target.value), false);
+        $('rngBgmVol').oninput = (e) => this.store.mutate(s => s.audio.bgmVol = Number(e.target.value), false);
+        $('selColorGrade').onchange = (e) => this.store.mutate(s => s.fx.grade = e.target.value);
+        $('rngGrain').oninput = (e) => this.store.mutate(s => s.fx.grain = Number(e.target.value), false);
+        $('rngVignette').oninput = (e) => this.store.mutate(s => s.fx.vignette = Number(e.target.value), false);
+        $('selCaptionStyle').onchange = (e) => this.store.mutate(s => s.brand.captionStyle = e.target.value);
+        $('rngFontSize').oninput = (e) => this.store.mutate(s => s.brand.fontSize = Number(e.target.value), false);
+        $('selLogoPos').onchange = (e) => this.store.mutate(s => s.brand.logoPos = e.target.value);
+        $('rngLogoSize').oninput = (e) => this.store.mutate(s => s.brand.logoSize = Number(e.target.value), false);
+        $('rngLogoOpacity').oninput = (e) => this.store.mutate(s => s.brand.logoOpacity = Number(e.target.value), false);
+
+        document.querySelectorAll('.toggle-pill').forEach(b => b.onclick = () => {
+          const k = b.dataset.opt;
+          this.store.mutate(s => { if (k in s.fx) s.fx[k] = !s.fx[k]; else s.audio[k] = !s.audio[k]; });
+        });
+
+        $('btnRunSilenceCut').onclick = async () => {
+          if (!this.videoFile) return alert('ارفع فيديو حقيقي لتحليل وقص الصمت!');
+          this.log('✂️ جاري تحليل الموجة الصوتية وقص الصمت...');
+          const clips = await this.audio.analyzeVideoAudio(this.videoFile, this.store.data.silence);
+          this.store.mutate(s => s.clips = clips);
+          this.log(`✅ تم قص الصمت بنجاح — تبقى ${clips.length} مقاطع نشطة.`);
+        };
+
+        $('btnResetCuts').onclick = () => {
+          if (!this.store.data.sourceDuration) return;
+          this.store.mutate(s => {
+            s.clips = [{ id: 1, srcStart: 0, srcEnd: s.sourceDuration, tlStart: 0, tlEnd: s.sourceDuration, isHook: false }];
+            s.sfxMarkers = [];
+          });
+          this.log('↺ تم إلغاء القص واستعادة الفيديو الكامل.');
+        };
+
+        $('btnAddSfxMarker').onclick = () => {
+          this.store.mutate(s => s.sfxMarkers.push({ time: this.tlTime, type: 'whoosh' }));
+          this.audio.playSFX('whoosh');
+        };
+
+        $('timelineCanvas').onclick = (e) => {
+          const rect = $('timelineCanvas').getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          this.tlTime = ratio * Math.max(0.1, this.store.data.timelineDuration || this.store.data.sourceDuration);
+          this.renderNow();
+        };
+
+        $('btnAutoDirector').onclick = () => this.runAutoDirector();
+        $('btnResyncText').onclick = () => {
+          const txt = $('captionsTextarea').value.trim();
+          if (!txt) return;
+          const dur = this.store.data.sourceDuration || 10;
+          this.store.mutate(s => s.captions = AIDirector.buildLocalFallbackCaptions(txt, dur));
+          this.log('⚡ تم تحديث ومزامنة الترجمة الحركية.');
+        };
+
+        $('btnPlayPause').onclick = () => this.togglePlay();
+        $('btnRestart').onclick = () => { this.tlTime = 0; this.audio.lastTriggeredSfxIdx = -1; this.renderNow(); };
+        $('btnTestSfx').onclick = () => this.audio.playSFX('whoosh');
+        $('playheadScrubber').oninput = (e) => { this.tlTime = parseFloat(e.target.value); this.renderNow(); };
+
+        $('btnOpenAI').onclick = () => {
+          $('selAiProvider').value = this.store.data.ai.provider;
+          $('inpApiKey').value = this.store.data.ai.apiKey;
+          $('inpProxyUrl').value = this.store.data.ai.proxyUrl;
+          $('aiModal').classList.add('open');
+        };
+        $('btnCloseAiModal').onclick = () => $('aiModal').classList.remove('open');
+        $('btnSaveAiSettings').onclick = () => {
+          const p = $('selAiProvider').value, k = $('inpApiKey').value.trim(), px = $('inpProxyUrl').value.trim();
+          localStorage.setItem('aura_ai_provider', p);
+          localStorage.setItem('aura_ai_key', k);
+          localStorage.setItem('aura_ai_proxy', px);
+          this.store.data.ai = { provider: p, apiKey: k, proxyUrl: px };
+          $('aiModal').classList.remove('open');
+          this.log('🔑 تم حفظ إعدادات الذكاء الاصطناعي بنجاح.');
+        };
+
+        $('btnExport').onclick = () => this.startExport();
+        $('btnCloseExport').onclick = () => $('exportModal').classList.remove('open');
+
+        $('btnLoadDemo').onclick = () => {
+          this.isDemo = true; this.videoEl = null; this.videoFile = null; this.tlTime = 0;
+          const demoText = 'السر الحقيقي لزيادة المبيعات هو المونتاج السريع والترجمة الفيروسية التي تجذب الانتباه في أول ثلاث ثوانٍ!';
+          $('captionsTextarea').value = demoText;
+          $('sourceStatus').textContent = '✨ وضع التجربة (9.0 ث)';
+          this.audio.waveformPeaks = Array.from({ length: 240 }, (_, i) => 0.15 + 0.75 * Math.abs(Math.sin(i * 0.18) * Math.cos(i * 0.05)));
+          this.store.mutate(s => {
+            s.sourceDuration = 9;
+            s.clips = [
+              { id: 1, srcStart: 0, srcEnd: 3, tlStart: 0, tlEnd: 3, isHook: true },
+              { id: 2, srcStart: 3, srcEnd: 6, tlStart: 3, tlEnd: 6, isHook: false },
+              { id: 3, srcStart: 6, srcEnd: 9, tlStart: 6, tlEnd: 9, isHook: true }
+            ];
+            s.sfxMarkers = [{ time: 3, type: 'whoosh' }, { time: 6, type: 'riser' }];
+            s.captions = AIDirector.buildLocalFallbackCaptions(demoText, 9);
+          });
+          this.log('🎬 تم تحميل المشروع التجريبي — جرب التبديل بين Magic و Pro NLE!');
+          if (!this.isPlaying) this.togglePlay();
+        };
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      window.auraStudio = new AuraStudioApp();
+    });
+  </script>
+</body>
+</html>
